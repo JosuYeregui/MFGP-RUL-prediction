@@ -1,11 +1,8 @@
 # GPR implementation for SOH and degradation-mode prognosis
 
-Gaussian process regression (GPR) experiments for predicting battery state of
-health (SOH), the degradation modes (LLI, LAM<sub>p</sub>, LAM<sub>n</sub>) and
-remaining useful life (RUL). The experiments compare single-fidelity GPs trained
-on sparse experimental data or dense PINN reconstructions with a multi-fidelity
-approach that calibrates a low-fidelity Monte Carlo simulation ensemble against
-the high-fidelity data.
+Code accompanying the paper *Fusing physics-informed degradation-mode estimates with accelerated ageing simulations for early-life remaining useful life prognosis of lithium-ion batteries* (J. Yeregui, and U. Iraola, Mondragon Unibertsitatea)
+
+Gaussian process regression (GPR) experiments for predicting battery state of health (SOH), the degradation modes (LLI, LAM<sub>p</sub>, LAM<sub>n</sub>) and remaining useful life (RUL). The experiments compare single-fidelity GPs trained on sparse experimental data or dense PINN reconstructions with a multi-fidelity approach that calibrates a low-fidelity Monte Carlo simulation ensemble against the high-fidelity data.
 
 ## Structure
 
