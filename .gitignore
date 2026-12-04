@@ -1,0 +1,6 @@
+# External simulation tool (kept out of this repository)
+FastAging_Tool/
+
+# Python cache
+__pycache__/
+*.py[cod]

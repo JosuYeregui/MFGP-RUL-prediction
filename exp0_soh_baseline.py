@@ -1,0 +1,46 @@
+import numpy as np
+import matplotlib.pyplot as plt
+import scienceplots  # noqa: F401
+from utils import data, gp
+
+plt.style.use(["science"])
+plt.rcParams.update({
+    "axes.grid": False,
+    "font.size": 9,
+    "axes.labelsize": 14,
+    "xtick.labelsize": 12,
+    "ytick.labelsize": 12,
+    "legend.fontsize": 7.5,
+})
+
+EOL_DMG = 20.0  
+CUT=300
+
+ds = data.load()["baseline"]
+tr, va = data.split(ds, cutoff=CUT)
+
+model = gp.fit_single(ds["cycles"][tr], ds["SOH"][tr])
+mean, std = gp.predict_single(model, ds["cycles"][va])
+print("SOH-only (baseline)  RMSE=%.2f  width=%.2f  cover=%.2f"
+      % gp.metrics(ds["SOH"][va], mean, std))
+
+# figure
+#grid = np.linspace(0, ds["cycles"].max(), 300)
+grid = np.linspace(0, 1000, 300)
+gm, gs = gp.predict_single(model, grid)
+plt.figure(figsize=(4.3, 3.3))
+plt.plot(grid, gm, "#e02222", lw=1.4, label="GP mean")
+plt.fill_between(grid, gm - 1.96 * gs, gm + 1.96 * gs, color="#e02222", alpha=0.15,
+                 label="95 \% band")
+plt.scatter(ds["cycles"][tr], ds["SOH"][tr], s=14, color="k", zorder=5, label="Train")
+plt.scatter(ds["cycles"][va], ds["SOH"][va], s=32, facecolors="none",
+            edgecolors="k", linewidths=1.0, zorder=6, label="Future truth")
+plt.axvline(data.CUTOFF, color="gray", ls="--", lw=0.8)
+plt.text(CUT + 8, 101, "Cut-off", fontsize=7.5, color="gray")
+plt.axhline(100 - EOL_DMG, color="gray", ls=":", lw=0.8)
+plt.text(600, 100 - EOL_DMG + .6, "EOL 80 \%", fontsize=7.5, color="gray")
+plt.xlabel("Cycles"); plt.ylabel("SOH [\%]")
+plt.ylim(70, 112.5)
+plt.legend(loc="lower left")
+plt.tight_layout(); plt.savefig("result_figures/exp0_soh_baseline.pdf")
+plt.show()
